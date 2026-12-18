@@ -245,7 +245,7 @@
       intro.addEventListener('animationend', function (e) {
         if (e.target === intro && e.animationName === 'gfmb-intro-hold') introRemove();
       });
-      window.setTimeout(introRemove, 1600);
+      window.setTimeout(introRemove, 1750);
     }
   }
 })();

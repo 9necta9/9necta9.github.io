@@ -509,7 +509,10 @@ html[data-lang="jp"] .album-note{font-size:clamp(.92rem,1.2vw,.98rem);line-heigh
 
 /* ============================================================
    OPENING SCISSORS INTRO — first visit per session only
-   (gotta-fix-my-bangs). html.gfmb-intro-skip hides it pre-paint.
+   (gotta-fix-my-bangs): giant crooked scissors slice the screen
+   along a -22deg diagonal, then the paper curtain splits along
+   that same diagonal into two clip-path halves and slides away.
+   html.gfmb-intro-skip hides it pre-paint.
    ============================================================ */
 html.gfmb-intro-skip .gfmb-intro{display:none !important}
 
@@ -518,114 +521,125 @@ html.gfmb-intro-skip .gfmb-intro{display:none !important}
   overflow:hidden;
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
-  animation:gfmb-intro-hold 1.5s linear 0s forwards;
+  /* tan(22deg) x 50vw: how far the diagonal seam rises from centre to either edge */
+  --gfmb-cut:20.2vw;
+  /* slide vector for the two torn paper pieces (clears the screen right as the animation ends) */
+  --gfmb-slide-x:-30vh;
+  --gfmb-slide-y:-52vh;
+  animation:gfmb-intro-hold 1.68s linear 0s forwards;
 }
-.gfmb-intro__panel{
-  position:absolute;left:0;right:0;height:50.4%;
-  background:#f5f5f3;
-  pointer-events:none;
-}
-.gfmb-intro__panel--top{top:0;animation:gfmb-panel-up .4s cubic-bezier(.76,0,.24,1) 1.02s forwards}
-.gfmb-intro__panel--bottom{bottom:0;animation:gfmb-panel-down .4s cubic-bezier(.76,0,.24,1) 1.02s forwards}
-
-.gfmb-intro__stage{
-  position:absolute;inset:0;z-index:2;
-  display:grid;place-items:center;
-  pointer-events:none;
-  animation:gfmb-stage-out .26s ease-in 1s forwards;
+@media (min-width:768px){
+  .gfmb-intro{--gfmb-slide-x:-36vh;--gfmb-slide-y:-72vh}
 }
 
-.gfmb-intro__strand{
+/* two paper pieces, cut along the diagonal seam (clip-path polygons); each piece carries its half of the rough cut line */
+.gfmb-intro__piece{
+  position:absolute;inset:0;z-index:0;
+  pointer-events:none;will-change:transform;
+}
+.gfmb-intro__piece i{position:absolute;inset:0;display:block;background:#f5f5f3}
+.gfmb-intro__piece--top{animation:gfmb-piece-top .72s cubic-bezier(.3,0,.2,1) .86s forwards}
+/* top piece overlaps the seam by 2px so no sliver of the page peeks through while closed */
+.gfmb-intro__piece--top i{clip-path:polygon(0 0,100% 0,100% calc(50% - var(--gfmb-cut) + 2px),0 calc(50% + var(--gfmb-cut) + 2px))}
+.gfmb-intro__piece--bottom{animation:gfmb-piece-bottom .72s cubic-bezier(.3,0,.2,1) .86s forwards}
+.gfmb-intro__piece--bottom i{clip-path:polygon(0 calc(50% + var(--gfmb-cut)),100% calc(50% - var(--gfmb-cut)),100% 100%,0 100%)}
+/* shadow only once the split starts, so the closed curtain stays flat */
+@keyframes gfmb-piece-top{
+  from{transform:translate(0,0);filter:drop-shadow(0 0 0 rgba(11,11,11,0))}
+  to{transform:translate(var(--gfmb-slide-x),var(--gfmb-slide-y));filter:drop-shadow(0 10px 22px rgba(11,11,11,.22))}
+}
+@keyframes gfmb-piece-bottom{
+  from{transform:translate(0,0);filter:drop-shadow(0 0 0 rgba(11,11,11,0))}
+  to{transform:translate(calc(var(--gfmb-slide-x) * -1),calc(var(--gfmb-slide-y) * -1));filter:drop-shadow(0 10px 22px rgba(11,11,11,.22))}
+}
+
+/* rough black cut line, drawn along the seam as the scissors travel (clipped by each piece's polygon) */
+.gfmb-intro__cut{
   position:absolute;left:50%;top:50%;
-  width:clamp(240px,70vw,480px);height:2px;
-  transform:translate(-50%,-50%);
-  display:block;
+  width:112vw;height:12px;
+  margin:-6px 0 0 -56vw;
+  transform:rotate(-22deg);
+  clip-path:inset(0 0 0 100%);
+  animation:gfmb-cut-draw .48s cubic-bezier(.45,.05,.55,.95) .21s forwards;
 }
-.gfmb-intro__strand i{position:absolute;top:0;height:100%;display:block;background:#0b0b0b}
-.gfmb-intro__strand-l{
-  left:0;width:32%;transform-origin:100% 50%;
-  animation:gfmb-strand-draw .22s ease-out .1s both,
-            gfmb-strand-cut-l .28s cubic-bezier(.3,0,.6,1) .7s forwards;
-}
-.gfmb-intro__strand-r{
-  right:0;width:68%;transform-origin:0 50%;
-  animation:gfmb-strand-draw .22s ease-out .1s both,
-            gfmb-strand-cut-r .28s cubic-bezier(.3,0,.6,1) .7s forwards;
-}
+.gfmb-intro__cut svg{display:block;width:100%;height:100%}
+.gfmb-intro__cut path{fill:none;stroke:#0b0b0b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes gfmb-cut-draw{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
 
+/* giant crooked scissors travelling along the seam from right to left */
+.gfmb-intro__runner{
+  position:absolute;left:50%;top:50%;z-index:3;
+  width:clamp(240px,76vw,1120px);
+  pointer-events:none;will-change:transform;
+  transform:translate(-50%,-50%) rotate(-22deg) translateX(92vw);
+  animation:gfmb-scissor-run .64s cubic-bezier(.45,.05,.55,.95) .05s both,
+            gfmb-scissor-exit .26s cubic-bezier(.55,0,.85,.45) .69s forwards;
+}
+@keyframes gfmb-scissor-run{
+  from{transform:translate(-50%,-50%) rotate(-22deg) translateX(92vw)}
+  to{transform:translate(-50%,-50%) rotate(-22deg) translateX(-56vw)}
+}
+@keyframes gfmb-scissor-exit{
+  from{transform:translate(-50%,-50%) rotate(-22deg) translateX(-56vw);opacity:1}
+  to{transform:translate(-50%,-50%) rotate(-24deg) translateX(-112vw);opacity:0}
+}
 .gfmb-intro__scissor{
-  position:relative;display:block;
-  width:clamp(220px,56vw,360px);height:auto;
-  overflow:visible;
+  display:block;width:100%;height:auto;overflow:visible;
   transform-origin:50% 50%;
-  animation:gfmb-scissor-in .32s cubic-bezier(.2,.75,.25,1) .02s both,
-            gfmb-scissor-out .26s cubic-bezier(.5,0,.75,.4) 1s forwards;
+  animation:gfmb-scissor-tilt .64s ease-in-out .05s both;
+}
+@keyframes gfmb-scissor-tilt{
+  0%{transform:rotate(-3.5deg)}
+  34%{transform:rotate(1.4deg)}
+  68%{transform:rotate(-1.6deg)}
+  100%{transform:rotate(1.2deg)}
 }
 .gfmb-intro__half{transform-origin:0 0;transform-box:view-box;will-change:transform}
-.gfmb-intro__half--a{animation:gfmb-snip-a .74s cubic-bezier(.35,0,.35,1) .34s both}
-.gfmb-intro__half--b{animation:gfmb-snip-b .74s cubic-bezier(.35,0,.35,1) .34s both}
-@media (min-width:768px){
-  .gfmb-intro__scissor{width:clamp(320px,32vw,460px)}
-  .gfmb-intro__strand{width:clamp(420px,46vw,680px)}
-}
+.gfmb-intro__half--a{animation:gfmb-snip-a .64s cubic-bezier(.4,0,.4,1) .05s both}
+.gfmb-intro__half--b{animation:gfmb-snip-b .64s cubic-bezier(.4,0,.4,1) .05s both}
 .gfmb-intro__blade{fill:#0b0b0b}
-.gfmb-intro__engrave{fill:none;stroke:#f5f5f3;stroke-width:1.3;stroke-linecap:round;opacity:.5}
-.gfmb-intro__shank{fill:none;stroke:#0b0b0b;stroke-width:7;stroke-linecap:round}
-.gfmb-intro__ring{fill:none;stroke:#0b0b0b;stroke-width:8.5}
-.gfmb-intro__pivot{fill:#f5f5f3;stroke:#0b0b0b;stroke-width:2.4}
+.gfmb-intro__engrave{fill:none;stroke:#f5f5f3;stroke-width:2;stroke-linecap:round;opacity:.5}
+.gfmb-intro__shank{fill:none;stroke:#0b0b0b;stroke-width:9.5;stroke-linecap:round}
+.gfmb-intro__ring{fill:none;stroke:#0b0b0b;stroke-width:11.5}
+.gfmb-intro__pivot{fill:#f5f5f3;stroke:#0b0b0b;stroke-width:3}
 
 /* tap / click to skip immediately */
 .gfmb-intro.is-skip{animation:gfmb-skip-out .2s ease-out forwards}
-.gfmb-intro.is-skip .gfmb-intro__panel,
-.gfmb-intro.is-skip .gfmb-intro__stage,
+.gfmb-intro.is-skip .gfmb-intro__piece,
+.gfmb-intro.is-skip .gfmb-intro__cut,
+.gfmb-intro.is-skip .gfmb-intro__runner,
 .gfmb-intro.is-skip .gfmb-intro__scissor,
-.gfmb-intro.is-skip .gfmb-intro__half,
-.gfmb-intro.is-skip .gfmb-intro__strand i{animation:none !important}
+.gfmb-intro.is-skip .gfmb-intro__half{animation:none !important}
 @keyframes gfmb-skip-out{from{opacity:1}to{opacity:0;visibility:hidden}}
 
 @keyframes gfmb-intro-hold{
   0%,99%{visibility:visible;pointer-events:auto}
   100%{visibility:hidden;pointer-events:none}
 }
-@keyframes gfmb-panel-up{to{transform:translateY(-100%)}}
-@keyframes gfmb-panel-down{to{transform:translateY(100%)}}
-@keyframes gfmb-stage-out{to{opacity:0}}
-@keyframes gfmb-scissor-in{
-  from{opacity:0;transform:translateX(44px) rotate(-16deg) scale(.84)}
-  to{opacity:1;transform:translateX(0) rotate(-7deg) scale(1)}
-}
-@keyframes gfmb-scissor-out{
-  from{opacity:1;transform:translateX(0) rotate(-7deg) scale(1)}
-  to{opacity:0;transform:translateX(-10px) rotate(-4deg) scale(.95)}
-}
-@keyframes gfmb-strand-draw{from{transform:scaleX(0);opacity:.9}to{transform:scaleX(1);opacity:.9}}
-@keyframes gfmb-strand-cut-l{
-  from{transform:translateX(0) rotate(0) scaleX(1);opacity:.9}
-  to{transform:translateX(-18px) rotate(-1.5deg) scaleX(1);opacity:0}
-}
-@keyframes gfmb-strand-cut-r{
-  from{transform:translateX(0) rotate(0) scaleX(1);opacity:.9}
-  to{transform:translateX(18px) rotate(1.5deg) scaleX(1);opacity:0}
-}
+
 @keyframes gfmb-snip-a{
-  0%{transform:rotate(5deg)}
-  14%{transform:rotate(-7.5deg)}
-  20%{transform:rotate(-6deg)}
-  34%{transform:rotate(5deg)}
-  48%{transform:rotate(-7.5deg)}
-  54%{transform:rotate(-6deg)}
-  68%{transform:rotate(4.5deg)}
-  100%{transform:rotate(3deg)}
+  0%{transform:rotate(9deg)}
+  12%{transform:rotate(-11deg)}
+  16%{transform:rotate(-9deg)}
+  30%{transform:rotate(9deg)}
+  46%{transform:rotate(-11deg)}
+  50%{transform:rotate(-9deg)}
+  64%{transform:rotate(9deg)}
+  80%{transform:rotate(-11deg)}
+  84%{transform:rotate(-9deg)}
+  100%{transform:rotate(8deg)}
 }
 @keyframes gfmb-snip-b{
-  0%{transform:rotate(-5deg)}
-  14%{transform:rotate(7.5deg)}
-  20%{transform:rotate(6deg)}
-  34%{transform:rotate(-5deg)}
-  48%{transform:rotate(7.5deg)}
-  54%{transform:rotate(6deg)}
-  68%{transform:rotate(-4.5deg)}
-  100%{transform:rotate(-3deg)}
+  0%{transform:rotate(-9deg)}
+  12%{transform:rotate(11deg)}
+  16%{transform:rotate(9deg)}
+  30%{transform:rotate(-9deg)}
+  46%{transform:rotate(11deg)}
+  50%{transform:rotate(9deg)}
+  64%{transform:rotate(-9deg)}
+  80%{transform:rotate(11deg)}
+  84%{transform:rotate(9deg)}
+  100%{transform:rotate(-8deg)}
 }
 
 @media print{
