@@ -240,7 +240,13 @@ html[data-lang="fr"] .fr{display:inline !important}
 }
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.vid--empty{background:#e9e8e3;border:1px solid var(--rule)}
+.vid--empty{background:#e9e8e3;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;padding:0 16px}
+.vid-soon{
+  margin:0;text-align:center;
+  font-family:var(--mono);font-weight:500;font-size:9px;line-height:1.6;
+  letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;
+  color:var(--muted);opacity:.82;
+}
 
 /* ---------- 3:4 photo slideshow ---------- */
 .hero-cut{
@@ -374,10 +380,16 @@ html[data-lang="jp"] .album-note{font-size:clamp(.92rem,1.2vw,.98rem);line-heigh
 .foot{padding:0 0 28px}
 .foot-inner{
   max-width:var(--max);margin:0 auto;padding:0 var(--pad);
-  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
   font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
 }
 .foot-top:hover{color:var(--ink)}
+.foot-main{
+  display:inline-flex;align-items:center;gap:7px;
+  padding-bottom:2px;border-bottom:1px solid rgba(11,11,11,.3);
+  transition:border-color .25s ease,color .25s ease;
+}
+.foot-main:hover{border-color:var(--ink);color:var(--ink)}
 
 /* ============================================================
    CURSOR — plain hot-pink arrow (desktop, fine pointer)
@@ -429,6 +441,7 @@ html[data-lang="jp"] .album-note{font-size:clamp(.92rem,1.2vw,.98rem);line-heigh
 
   .vids{width:min(74vw,460px);max-width:460px;margin-top:44px;gap:14px}
   .vid-cap{font-size:10px;margin-top:9px}
+  .vid-soon{font-size:11px;letter-spacing:.36em;text-indent:.36em}
   .vid-play{width:34px;height:34px}
   .vid-play::after{margin-left:3px;border-left-width:11px;border-top-width:6px;border-bottom-width:6px}
 
