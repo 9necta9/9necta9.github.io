@@ -218,34 +218,4 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
-
-  /* ---------- opening scissors intro (once per session) ---------- */
-  var intro = document.getElementById('gfmbIntro');
-  if (intro) {
-    var introDone = false;
-    var introSkip = function () {
-      if (introDone || intro.classList.contains('is-skip')) return;
-      intro.classList.add('is-skip');
-      window.setTimeout(introRemove, 220);
-    };
-    var introKey = function (e) {
-      if (e.key === 'Escape') introSkip();
-    };
-    function introRemove() {
-      if (introDone) return;
-      introDone = true;
-      document.removeEventListener('keydown', introKey, true);
-      if (intro.parentNode) intro.parentNode.removeChild(intro);
-    }
-    if (document.documentElement.classList.contains('gfmb-intro-skip')) {
-      introRemove();
-    } else {
-      intro.addEventListener('pointerdown', introSkip);
-      document.addEventListener('keydown', introKey, true);
-      intro.addEventListener('animationend', function (e) {
-        if (e.target === intro && e.animationName === 'gfmb-intro-hold') introRemove();
-      });
-      window.setTimeout(introRemove, 1750);
-    }
-  }
 })();
