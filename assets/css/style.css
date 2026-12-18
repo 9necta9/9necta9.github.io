@@ -506,3 +506,128 @@ html[data-lang="jp"] .album-note{font-size:clamp(.92rem,1.2vw,.98rem);line-heigh
   body{background:#fff;color:#000;padding-bottom:0}
   .poster{padding-top:0}
 }
+
+/* ============================================================
+   OPENING SCISSORS INTRO — first visit per session only
+   (gotta-fix-my-bangs). html.gfmb-intro-skip hides it pre-paint.
+   ============================================================ */
+html.gfmb-intro-skip .gfmb-intro{display:none !important}
+
+.gfmb-intro{
+  position:fixed;inset:0;z-index:2000;
+  overflow:hidden;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  animation:gfmb-intro-hold 1.5s linear 0s forwards;
+}
+.gfmb-intro__panel{
+  position:absolute;left:0;right:0;height:50.4%;
+  background:#f5f5f3;
+  pointer-events:none;
+}
+.gfmb-intro__panel--top{top:0;animation:gfmb-panel-up .4s cubic-bezier(.76,0,.24,1) 1.02s forwards}
+.gfmb-intro__panel--bottom{bottom:0;animation:gfmb-panel-down .4s cubic-bezier(.76,0,.24,1) 1.02s forwards}
+
+.gfmb-intro__stage{
+  position:absolute;inset:0;z-index:2;
+  display:grid;place-items:center;
+  pointer-events:none;
+  animation:gfmb-stage-out .26s ease-in 1s forwards;
+}
+
+.gfmb-intro__strand{
+  position:absolute;left:50%;top:50%;
+  width:clamp(240px,70vw,480px);height:2px;
+  transform:translate(-50%,-50%);
+  display:block;
+}
+.gfmb-intro__strand i{position:absolute;top:0;height:100%;display:block;background:#0b0b0b}
+.gfmb-intro__strand-l{
+  left:0;width:32%;transform-origin:100% 50%;
+  animation:gfmb-strand-draw .22s ease-out .1s both,
+            gfmb-strand-cut-l .28s cubic-bezier(.3,0,.6,1) .7s forwards;
+}
+.gfmb-intro__strand-r{
+  right:0;width:68%;transform-origin:0 50%;
+  animation:gfmb-strand-draw .22s ease-out .1s both,
+            gfmb-strand-cut-r .28s cubic-bezier(.3,0,.6,1) .7s forwards;
+}
+
+.gfmb-intro__scissor{
+  position:relative;display:block;
+  width:clamp(220px,56vw,360px);height:auto;
+  overflow:visible;
+  transform-origin:50% 50%;
+  animation:gfmb-scissor-in .32s cubic-bezier(.2,.75,.25,1) .02s both,
+            gfmb-scissor-out .26s cubic-bezier(.5,0,.75,.4) 1s forwards;
+}
+.gfmb-intro__half{transform-origin:0 0;transform-box:view-box;will-change:transform}
+.gfmb-intro__half--a{animation:gfmb-snip-a .74s cubic-bezier(.35,0,.35,1) .34s both}
+.gfmb-intro__half--b{animation:gfmb-snip-b .74s cubic-bezier(.35,0,.35,1) .34s both}
+@media (min-width:768px){
+  .gfmb-intro__scissor{width:clamp(320px,32vw,460px)}
+  .gfmb-intro__strand{width:clamp(420px,46vw,680px)}
+}
+.gfmb-intro__blade{fill:#0b0b0b}
+.gfmb-intro__engrave{fill:none;stroke:#f5f5f3;stroke-width:1.3;stroke-linecap:round;opacity:.5}
+.gfmb-intro__shank{fill:none;stroke:#0b0b0b;stroke-width:7;stroke-linecap:round}
+.gfmb-intro__ring{fill:none;stroke:#0b0b0b;stroke-width:8.5}
+.gfmb-intro__pivot{fill:#f5f5f3;stroke:#0b0b0b;stroke-width:2.4}
+
+/* tap / click to skip immediately */
+.gfmb-intro.is-skip{animation:gfmb-skip-out .2s ease-out forwards}
+.gfmb-intro.is-skip .gfmb-intro__panel,
+.gfmb-intro.is-skip .gfmb-intro__stage,
+.gfmb-intro.is-skip .gfmb-intro__scissor,
+.gfmb-intro.is-skip .gfmb-intro__half,
+.gfmb-intro.is-skip .gfmb-intro__strand i{animation:none !important}
+@keyframes gfmb-skip-out{from{opacity:1}to{opacity:0;visibility:hidden}}
+
+@keyframes gfmb-intro-hold{
+  0%,99%{visibility:visible;pointer-events:auto}
+  100%{visibility:hidden;pointer-events:none}
+}
+@keyframes gfmb-panel-up{to{transform:translateY(-100%)}}
+@keyframes gfmb-panel-down{to{transform:translateY(100%)}}
+@keyframes gfmb-stage-out{to{opacity:0}}
+@keyframes gfmb-scissor-in{
+  from{opacity:0;transform:translateX(44px) rotate(-16deg) scale(.84)}
+  to{opacity:1;transform:translateX(0) rotate(-7deg) scale(1)}
+}
+@keyframes gfmb-scissor-out{
+  from{opacity:1;transform:translateX(0) rotate(-7deg) scale(1)}
+  to{opacity:0;transform:translateX(-10px) rotate(-4deg) scale(.95)}
+}
+@keyframes gfmb-strand-draw{from{transform:scaleX(0);opacity:.9}to{transform:scaleX(1);opacity:.9}}
+@keyframes gfmb-strand-cut-l{
+  from{transform:translateX(0) rotate(0) scaleX(1);opacity:.9}
+  to{transform:translateX(-18px) rotate(-1.5deg) scaleX(1);opacity:0}
+}
+@keyframes gfmb-strand-cut-r{
+  from{transform:translateX(0) rotate(0) scaleX(1);opacity:.9}
+  to{transform:translateX(18px) rotate(1.5deg) scaleX(1);opacity:0}
+}
+@keyframes gfmb-snip-a{
+  0%{transform:rotate(5deg)}
+  14%{transform:rotate(-7.5deg)}
+  20%{transform:rotate(-6deg)}
+  34%{transform:rotate(5deg)}
+  48%{transform:rotate(-7.5deg)}
+  54%{transform:rotate(-6deg)}
+  68%{transform:rotate(4.5deg)}
+  100%{transform:rotate(3deg)}
+}
+@keyframes gfmb-snip-b{
+  0%{transform:rotate(-5deg)}
+  14%{transform:rotate(7.5deg)}
+  20%{transform:rotate(6deg)}
+  34%{transform:rotate(-5deg)}
+  48%{transform:rotate(7.5deg)}
+  54%{transform:rotate(6deg)}
+  68%{transform:rotate(-4.5deg)}
+  100%{transform:rotate(-3deg)}
+}
+
+@media print{
+  .gfmb-intro{display:none !important}
+}

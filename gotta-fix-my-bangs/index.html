@@ -18,14 +18,50 @@
 <meta name="twitter:title" content="NECTA — GOTTA FIX MY BANGS (EP)">
 <meta name="twitter:image" content="https://9necta9.github.io/assets/og-card.jpg?v=7">
 <meta name="theme-color" content="#f5f5f3">
+<script>
+/* Opening scissors intro — play once per browser session; skip for reduced motion; no flash on repeat views */
+(function(){
+  var d=document.documentElement;
+  try{
+    if(sessionStorage.getItem('gfmb_intro_seen')||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){d.className+=' gfmb-intro-skip';return;}
+    sessionStorage.setItem('gfmb_intro_seen','1');
+  }catch(e){d.className+=' gfmb-intro-skip';}
+})();
+</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/photos/og-sq.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+KR:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=99">
+<link rel="stylesheet" href="../assets/css/style.css?v=100">
 </head>
 <body>
+
+<!-- OPENING SCISSORS INTRO (once per session) -->
+<div class="gfmb-intro" id="gfmbIntro" role="presentation" aria-hidden="true">
+  <div class="gfmb-intro__panel gfmb-intro__panel--top"></div>
+  <div class="gfmb-intro__panel gfmb-intro__panel--bottom"></div>
+  <div class="gfmb-intro__stage">
+    <span class="gfmb-intro__strand"><i class="gfmb-intro__strand-l"></i><i class="gfmb-intro__strand-r"></i></span>
+    <svg class="gfmb-intro__scissor" viewBox="0 0 300 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <g transform="translate(160 90)">
+        <g class="gfmb-intro__half gfmb-intro__half--a">
+          <path class="gfmb-intro__blade" d="M0 -10 L-152 -14 L-142 -6 L0 8 Z"/>
+          <path class="gfmb-intro__engrave" d="M-14 -1 L-126 -8"/>
+          <path class="gfmb-intro__shank" d="M6 7 C30 10 50 25 72 40"/>
+          <ellipse class="gfmb-intro__ring" cx="90" cy="48" rx="29" ry="21" transform="rotate(22 90 48)"/>
+        </g>
+        <g class="gfmb-intro__half gfmb-intro__half--b">
+          <path class="gfmb-intro__blade" d="M0 10 L-152 14 L-142 6 L0 -8 Z"/>
+          <path class="gfmb-intro__engrave" d="M-14 1 L-126 8"/>
+          <path class="gfmb-intro__shank" d="M6 -7 C30 -10 50 -25 72 -40"/>
+          <ellipse class="gfmb-intro__ring" cx="90" cy="-48" rx="29" ry="21" transform="rotate(-22 90 -48)"/>
+        </g>
+      </g>
+      <circle class="gfmb-intro__pivot" cx="160" cy="90" r="4"/>
+    </svg>
+  </div>
+</div>
 
 <a class="skip" href="#main"><span class="en">Skip to content</span><span class="kr">본문으로</span><span class="es">Ir al contenido</span><span class="jp">本文へ</span><span class="de">Zum Inhalt</span><span class="fr">Aller au contenu</span></a>
 
@@ -288,6 +324,6 @@
   </div>
 </footer>
 
-<script src="../assets/js/main.js?v=58" defer></script>
+<script src="../assets/js/main.js?v=59" defer></script>
 </body>
 </html>
