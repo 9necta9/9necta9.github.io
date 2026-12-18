@@ -1,12 +1,12 @@
 /* ============================================================
    NECTA — GOTTA FIX MY BANGS
-   zine poster — notebook paper, black ink
+   zine poster — studio white (cover-matched), black ink
    ============================================================ */
 
 :root{
-  /* notebook paper — same as desktop (mobile used to be cherry pink #e85d6f) */
-  --paper:#eceae4;
-  --nav-bg:rgba(236,234,228,.92);
+  /* studio white — sampled from the album cover edge so the cover extends into the page (was notebook paper #eceae4) */
+  --paper:#f5f5f3;
+  --nav-bg:rgba(245,245,243,.92);
   --ink:#0b0b0b;
   --ink-2:#2b2b2b;
   --muted:#4a2226;
@@ -399,10 +399,10 @@ html[data-lang="jp"] .album-note{font-size:clamp(.92rem,1.2vw,.98rem);line-heigh
    the <=620px mobile layout is untouched
    ============================================================ */
 @media (min-width:768px){
-  /* desktop paper: neutral vintage notebook */
+  /* desktop paper: studio white matching album cover edge */
   :root{
-    --paper:#eceae4;
-    --nav-bg:rgba(236,234,228,.92);
+    --paper:#f5f5f3;
+    --nav-bg:rgba(245,245,243,.92);
   }
 
   .poster{padding-top:calc(var(--nav-h) + 44px)}
