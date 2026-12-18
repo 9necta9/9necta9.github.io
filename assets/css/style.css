@@ -1,12 +1,12 @@
 /* ============================================================
    NECTA — GOTTA FIX MY BANGS
-   zine poster — cherry-pink paper, black ink
+   zine poster — notebook paper, black ink
    ============================================================ */
 
 :root{
-  /* pink sampled from the dress in hero-sq.jpg (hsl 7°, s 40, l 86) */
-  --paper:#e85d6f;
-  --nav-bg:rgba(232,93,111,.92);
+  /* notebook paper — same as desktop (mobile used to be cherry pink #e85d6f) */
+  --paper:#eceae4;
+  --nav-bg:rgba(236,234,228,.92);
   --ink:#0b0b0b;
   --ink-2:#2b2b2b;
   --muted:#4a2226;
